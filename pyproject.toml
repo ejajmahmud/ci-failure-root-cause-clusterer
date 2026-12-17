@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ci-failure-root-cause-clusterer"
+version = "0.1.0"
+description = "Clusters flaky and failing CI logs across parallel agent PR runs using normalized traceback fingerprinting and line-delta correlation"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+ci-failure-root-cause-clusterer = "ci_failure_root_cause_clusterer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ci_failure_root_cause_clusterer*"]
